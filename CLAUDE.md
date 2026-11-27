@@ -2,7 +2,7 @@
 
 ## Current authorization and authority
 
-**Phase 1 (platform foundation) is authorized as of 2026-11-27 (see plan/DECISIONS.md approval log). Later phases need fresh approval. Deploying/provisioning infrastructure and paid services remain unauthorized; the authentication provider is undecided, so build no auth integration until it is recorded.**
+**Phase 1 (platform foundation) is authorized as of 2026-11-27 (see plan/DECISIONS.md approval log). Later phases need fresh approval. Deploying/provisioning infrastructure and paid services remain unauthorized; authentication provider is Better Auth (see decision register).**
 
 Read README.md, plan/README.md, plan/REQUIREMENTS.md, plan/DECISIONS.md and relevant plan/specs/ before future implementation. The supplied plan/sources/master-project-specification-v1.0.md preserves the approved requirement source; detailed proposals remain proposals until finalized. Preserve plan/archive/ as history; do not treat archived partial-context specifications as current guidance. Conflicts must be recorded and resolved explicitly.
 
