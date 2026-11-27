@@ -1,9 +1,8 @@
 import { betterAuth } from 'better-auth';
 import { drizzleAdapter } from 'better-auth/adapters/drizzle';
 import { drizzle } from 'drizzle-orm/node-postgres';
-import { sql } from 'drizzle-orm';
 import type { Pool } from 'pg';
-import { accounts, sessions, users, verifications, withContext } from '@seekers/db';
+import { accounts, sessions, users, verifications, withContext, sql } from '@seekers/db';
 import type { Config } from './config.js';
 import type { Mailer } from './mailer.js';
 
