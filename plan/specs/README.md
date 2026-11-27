@@ -1,0 +1,28 @@
+# Seekers specification index
+
+Use [planning authority and reading order](../README.md), [requirements traceability](../REQUIREMENTS.md) and [decision statuses](../DECISIONS.md). The master v1.0 baseline is supplied; implementation/provider approvals remain outstanding.
+
+- [00-project-overview](00-project-overview.md)
+- [01-product-requirements](01-product-requirements.md)
+- [02-system-architecture](02-system-architecture.md)
+- [03-database-architecture](03-database-architecture.md)
+- [04-database-naming-standards](04-database-naming-standards.md)
+- [05-entity-relationship-model](05-entity-relationship-model.md)
+- [06-postgresql-schema-design](06-postgresql-schema-design.md)
+- [07-multi-tenant-architecture](07-multi-tenant-architecture.md)
+- [08-security-and-rls](08-security-and-rls.md)
+- [09-global-company-directory](09-global-company-directory.md)
+- [10-people-and-contacts](10-people-and-contacts.md)
+- [11-opportunities-and-applications](11-opportunities-and-applications.md)
+- [12-pipeline-management](12-pipeline-management.md)
+- [13-activities-and-communications](13-activities-and-communications.md)
+- [14-documents-and-interviews](14-documents-and-interviews.md)
+- [15-ai-intelligence-engine](15-ai-intelligence-engine.md)
+- [16-automation-engine](16-automation-engine.md)
+- [17-external-integrations](17-external-integrations.md)
+- [18-subscriptions-and-billing](18-subscriptions-and-billing.md)
+- [19-api-design](19-api-design.md)
+- [20-ui-ux-design-system](20-ui-ux-design-system.md)
+- [21-testing-and-quality](21-testing-and-quality.md)
+- [22-deployment-and-infrastructure](22-deployment-and-infrastructure.md)
+- [23-implementation-phases](23-implementation-phases.md)
