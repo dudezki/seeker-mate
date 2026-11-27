@@ -67,3 +67,13 @@ Baseline: supplied master v1.0, November 27, 2026. Original statuses are retaine
 ## Approval and change process
 
 For each finalized decision record date, owner/approver, source, context, alternatives, rationale, security/operational effects and affected specs. Do not silently upgrade Proposed to Selected. Supersede old entries explicitly. Review unresolved provisional/moderation policies and final MVP with the user before affected implementation. Earlier partial-context decisions remain archived, not erased.
+
+## Approval log (user decisions, 2026-11-27)
+
+| Item | Decision | Notes |
+|---|---|---|
+| Implementation | Authorized, starting with Phase 1 | Approval needed again before each later major phase |
+| ADR-P01 MVP boundary | **Approved**: phases 1-4 manual career CRM | ADR-P02..P10 still Pending; each must be approved before its phase |
+| Backend | **NestJS approved** (TypeScript, Node 22) | Modular monolith retained |
+| ORM | **Drizzle approved**, delegated to engineering judgement | Conditions: hand-reviewed SQL migrations, RLS/roles/triggers in raw SQL, Phase 1 spike must prove composite FKs, pgSchema and transaction-local `set_config`; fall back to Prisma only via a new decision |
+| Authentication | **Open** - options presented to user | Blocks Phase 1 auth slice only |
