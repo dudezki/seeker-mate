@@ -69,10 +69,12 @@ export async function createApp(deps: AppDeps = {}) {
 
   const app = await NestFactory.create<NestExpressApplication>(RootModule, { bodyParser: false, logger: config.NODE_ENV === 'test' ? false : undefined });
   app.disable('x-powered-by');
-  app.use((_req: express.Request, res: express.Response, next: express.NextFunction) => {
+  app.use((req: express.Request, res: express.Response, next: express.NextFunction) => {
     res.setHeader('X-Content-Type-Options', 'nosniff');
     res.setHeader('Referrer-Policy', 'no-referrer');
     res.setHeader('X-Frame-Options', 'DENY');
+    if (req.url.startsWith('/api/')) res.setHeader('Cache-Control', 'no-store');
+    if (config.NODE_ENV === 'production') res.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
     next();
   });
   // Better Auth must see the raw body, so mount it before the JSON parser.

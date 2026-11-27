@@ -19,6 +19,12 @@ export function createAuth(pool: Pool, cfg: Config, mailer: Mailer) {
       database: { generateId: false }, // PostgreSQL generates uuidv7()
       useSecureCookies: cfg.NODE_ENV === 'production',
     },
+    rateLimit: {
+      enabled: true, // default is production-only; keep on everywhere. In-memory: per instance (multi-instance needs shared storage).
+      window: 60,
+      max: 100,
+      customRules: { '/sign-in/email': { window: 60, max: 5 }, '/sign-up/email': { window: 60, max: cfg.NODE_ENV === 'test' ? 100 : 5 }, '/request-password-reset': { window: 60, max: 3 } },
+    },
     emailAndPassword: {
       enabled: true,
       requireEmailVerification: true,
@@ -36,7 +42,7 @@ export function createAuth(pool: Pool, cfg: Config, mailer: Mailer) {
           // Each registered job seeker gets exactly one private personal tenant (idempotent, atomic).
           after: async (user) => {
             await withContext(pool, { userId: user.id }, (tx) =>
-              tx.execute(sql`SELECT platform.provision_personal_tenant(${user.id}::uuid, ${user.name})`),
+              tx.execute(sql`SELECT platform.provision_personal_tenant(${user.id}::uuid, ${user.name.slice(0, 150)})`),
             );
           },
         },
