@@ -1,0 +1,14 @@
+@import "tailwindcss";
+
+/* Proposed brand direction (charcoal / emerald / white); tokens are provisional until a design-system decision is recorded. */
+@theme {
+  --color-ink: #1f2428;
+  --color-surface: #ffffff;
+  --color-muted: #5b6670;
+  --color-line: #dde2e6;
+  --color-brand: #047857;
+  --color-brand-strong: #065f46;
+  --color-danger: #b42318;
+}
+:focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
